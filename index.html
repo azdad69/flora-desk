@@ -3,17 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Flora Desk</title>
     <link rel="stylesheet" href="style.css" />
-    <script src="/src/main.js" defer></script>
+    <script type="module" src="/src/main.js" defer></script>
   </head>
   <body>
     <header>
+      <nav class="hed">
       <img class="logo" src="/photo/potted-plant.png" alt="logo" width="25" />
       <h1>FLORA DESK</h1>
+    </nav>
+      <button class="btn">+ AJOUTER</button>
     </header>
     <main>
-      <input class="input" type="text" placeholder="search...                                                 🔍" />
+      <nav class="search">
+        <span>🔍</span>
+      <input class="input" type="text" placeholder="Rechercher une plante ..." />
+    </nav>
       <section>
         <nav class="box-card"></nav>
       </section>
