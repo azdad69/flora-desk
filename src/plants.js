@@ -14,38 +14,47 @@ for (let i = 0; i < data.plants.length; i++) {
     let suppr = document.createElement("button")
     let card = document.createElement("nav")
     let boxBtn = document.createElement("div")
+    let boxOfInfo = document.createElement("div")
     photo.src= data.plants[i].image;
     h3.textContent = data.plants[i].name
     scientificName.textContent=data.plants[i].scientificName
     category.textContent = data.plants[i].category
-    exposition.textContent = data.plants[i].exposition
-    watering.textContent = data.plants[i].watering
-    quantity.textContent = data.plants[i].quantity
+    exposition.textContent = "Exposition : "+data.plants[i].exposition
+    watering.textContent = "Watering : "+data.plants[i].watering
+    quantity.textContent = "Quantity : "+data.plants[i].quantity
+    prix.id = "prix"
     prix.textContent = data.plants[i].price + " DH"
     boxBtn.id = "boxBtn"
+    h3.id = "h3"
     modi.id = "modi"
     suppr.id = "suppr"
     modi.textContent = "Modifier"
     suppr.textContent = "Supprimer"
     card.className = "card"
+    scientificName.id ="scientificName"
+    category.id = "category"
+    exposition.id ="exposition"
+    watering.id = "watering"
+    quantity.id = "quantity"
+    boxOfInfo.append(scientificName,category,exposition,watering,quantity)
     boxBtn.append(modi,suppr)
     card.append(photo, h3,scientificName, category,exposition,watering,quantity ,prix,boxBtn);
     div.appendChild(card) 
       if(data.plants[i].exposition === "Plein soleil"){
-      exposition.textContent = "☀️ Plein soleil"
+      exposition.textContent += "☀️"
       }else if(data.plants[i].exposition === "Mi-ombre"){
-        exposition.textContent = "🌤️ Mi-ombre"
+        exposition.textContent += "🌤️"
       }else if(data.plants[i].exposition==="Ombre"){
-        exposition.textContent ="🌥️ Ombre"
+        exposition.textContent +="🌥️"
       }else if(data.plants[i].exposition === "Lumière indirecte"){
-        exposition.textContent = "🪟 Lumière indirecte"
+        exposition.textContent += "🪟"
       }
       if(data.plants[i].watering === "Faible"){
-        watering.textContent = "💧 Faible"
+        watering.textContent += "💧"
       }else if(data.plants[i].watering === "Modéré"){
-        watering.textContent = "💧💧 Modéré"
+        watering.textContent += "💧💧"
       }else if(data.plants[i].watering === "Fréquent"){
-        watering.textContent = "💧💧💧 Fréquent"
+        watering.textContent += "💧💧💧"
       }
 
 }
