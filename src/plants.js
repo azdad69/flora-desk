@@ -2,7 +2,7 @@ import { ajouterPlants, supprimerPlants,modifierPlants } from "./cruds.js"
 import { afficherKpis } from "./kpis.js"
 let from = document.querySelector("#form")
 let name = document.querySelector("#name")
-let nakename= document.querySelector("#nakename")
+let namesc= document.querySelector("#namesc")
 let Category= document.querySelector("#Category")
 let expo= document.querySelector("#expo")
 let water= document.querySelector("#water")
@@ -80,7 +80,7 @@ for (let i = 0; i < data.plants.length; i++) {
       let plante = data.plants[i]
       plantIdEnModification = plante.id
     name.value = plante.name;
-    nakename.value = plante.scientificName;
+    namesc.value = plante.scientificName;
     Category.value = plante.category;
     expo.value = plante.exposition;
     water.value = plante.watering;
@@ -119,7 +119,7 @@ from.addEventListener("submit", (e) => {
   e.preventDefault()
   const nouvellePlante = {
     name: name.value,
-    scientificName: nakename.value,
+    scientificName: namesc.value,
     category: Category.value,
     exposition: expo.value,
     watering: water.value,
@@ -140,4 +140,15 @@ afficherKpis(data.plants);
 from.reset()
 from.hidden = true
 })
+}
+
+export function rechercherPlants(plants, recherche){
+  const texte = recherche.toLowerCase();
+
+  return {
+    plants: plants.filter(plant =>
+      plant.name.toLowerCase().includes(texte) ||
+      plant.scientificName.toLowerCase().includes(texte)
+    )
+  };
 }
