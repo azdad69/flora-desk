@@ -1,5 +1,5 @@
 import { ajouterPlants, supprimerPlants,modifierPlants } from "./cruds.js"
-
+import { afficherKpis } from "./kpis.js"
 let from = document.querySelector("#form")
 let name = document.querySelector("#name")
 let nakename= document.querySelector("#nakename")
@@ -23,19 +23,28 @@ export function afficherCard(data){
   
   const div = document.querySelector(".box-card")
   div.textContent = ""
-  for (let i = 0; i < data.plants.length; i++) {
-    let photo = document.createElement("img")
-    let h3 = document.createElement("h3")
-    let scientificName = document.createElement("p")
-    let category = document.createElement("p")
-    let exposition = document.createElement("p")
-    let watering = document.createElement("p")
-    let quantity = document.createElement("p")
-    let prix = document.createElement("p")
-    let modi = document.createElement("button")
-    let suppr = document.createElement("button")
-    let card = document.createElement("nav")
-    let boxBtn = document.createElement("div")
+
+for (let i = 0; i < data.plants.length; i++) {
+  let photo = document.createElement("img")
+  let h3 = document.createElement("h3")
+  let scientificName = document.createElement("p")
+  let category = document.createElement("p")
+  let exposition = document.createElement("p")
+  let watering = document.createElement("p")
+  let quantity = document.createElement("p")
+  let prix = document.createElement("p")
+  let modi = document.createElement("button")
+  let suppr = document.createElement("button")
+  let card = document.createElement("nav")
+  let boxBtn = document.createElement("div")
+  
+  if(data.plants[i].quantity <= 5){
+  const badge = document.createElement("span");
+  badge.textContent = "Stock critique"
+  badge.className = "badge"
+  card.append(badge);
+  }
+  div.appendChild(card)
     photo.src= data.plants[i].image;
     h3.textContent = data.plants[i].name
     scientificName.textContent=data.plants[i].scientificName
@@ -64,6 +73,7 @@ export function afficherCard(data){
     suppr.addEventListener("click", ()=> {
       supprimerPlants(data,suppr.dataset.plantId)
       afficherCard(data)
+      afficherKpis(data.plants)
     })
     modi.type = "button"
     modi.addEventListener("click", ()=>{
@@ -77,9 +87,9 @@ export function afficherCard(data){
     quantityForm.value = plante.quantity;
     Price.value = plante.price;
     img.value = plante.image;
-
-  from.hidden = false 
-  valider.textContent = "Modifier"
+    
+    from.hidden = false 
+    valider.textContent = "Modifier"
     })
     card.append(photo, h3,scientificName, category,exposition,watering,quantity ,prix,boxBtn);
     div.appendChild(card) 
@@ -113,7 +123,7 @@ from.addEventListener("submit", (e) => {
     category: Category.value,
     exposition: expo.value,
     watering: water.value,
-    quantity: Number(quantity.value),
+    quantity: Number(quantityForm.value),
     price: Number(Price.value),
     image: img.value
 };
@@ -126,6 +136,7 @@ if(plantIdEnModification !== null){
 
 }
 afficherCard(data)
+afficherKpis(data.plants);
 from.reset()
 from.hidden = true
 })
