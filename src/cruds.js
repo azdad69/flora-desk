@@ -17,3 +17,8 @@ export function ajouterPlants (data, nouvellePlante){
     })
 }
 
+export function supprimerPlants(data, plantId){
+  data.plants = data.plants.filter(
+    plant => plant.id !==plantId
+  )
+}

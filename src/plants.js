@@ -1,4 +1,4 @@
-import { ajouterPlants } from "./cruds.js"
+import { ajouterPlants, supprimerPlants } from "./cruds.js"
 
 let from = document.querySelector("#form")
 let name = document.querySelector("#name")
@@ -10,7 +10,7 @@ let quantity= document.querySelector("#quantity")
 let Price= document.querySelector("#Price")
 let img = document.querySelector("#img")
 let btn = document.querySelector(".btn")
-let valider = document.querySelector("#valider")
+// let valider = document.querySelector("#valider")
 
 
 
@@ -40,24 +40,31 @@ export function afficherCard(data){
     h3.textContent = data.plants[i].name
     scientificName.textContent=data.plants[i].scientificName
     category.textContent = data.plants[i].category
+    prix.textContent = data.plants[i].price + " DH"
     exposition.textContent = "Exposition : "+data.plants[i].exposition
     watering.textContent = "Watering : "+data.plants[i].watering
     quantity.textContent = "Quantity : "+data.plants[i].quantity
     prix.className = "prix"
-    prix.textContent = data.plants[i].price + " DH"
     boxBtn.className= "boxBtn"
     h3.className = "h3"
     modi.className = "modi"
     suppr.className = "suppr"
-    modi.textContent = "Modifier"
-    suppr.textContent = "Supprimer"
     card.className = "card"
     scientificName.className ="scientificName"
     category.className = "category"
     exposition.className ="exposition"
     watering.className = "watering"
     quantity.className = "quantity"
+    suppr.textContent = "Supprimer"
+    modi.textContent = "Modifier"
     boxBtn.append(modi,suppr)
+    const plantId = data.plants[i].id
+    suppr.type = "button"
+    suppr.dataset.plantId = data.plants[i].id
+    suppr.addEventListener("click", ()=> {
+      supprimerPlants(data,suppr.dataset.plantId)
+      afficherCard(data)
+    })
     card.append(photo, h3,scientificName, category,exposition,watering,quantity ,prix,boxBtn);
     div.appendChild(card) 
     if(data.plants[i].exposition === "Plein soleil"){
