@@ -1,4 +1,4 @@
-import { ajouterPlants, supprimerPlants } from "./cruds.js"
+import { ajouterPlants, supprimerPlants,modifierPlants } from "./cruds.js"
 
 let from = document.querySelector("#form")
 let name = document.querySelector("#name")
@@ -6,12 +6,12 @@ let nakename= document.querySelector("#nakename")
 let Category= document.querySelector("#Category")
 let expo= document.querySelector("#expo")
 let water= document.querySelector("#water")
-let quantity= document.querySelector("#quantity")
+let quantityForm = document.querySelector("#quantity")
 let Price= document.querySelector("#Price")
 let img = document.querySelector("#img")
 let btn = document.querySelector(".btn")
-// let valider = document.querySelector("#valider")
-
+let valider = document.querySelector("#valider")
+let plantIdEnModification = null;
 
 
 btn.addEventListener("click", () =>{
@@ -65,6 +65,22 @@ export function afficherCard(data){
       supprimerPlants(data,suppr.dataset.plantId)
       afficherCard(data)
     })
+    modi.type = "button"
+    modi.addEventListener("click", ()=>{
+      let plante = data.plants[i]
+      plantIdEnModification = plante.id
+    name.value = plante.name;
+    nakename.value = plante.scientificName;
+    Category.value = plante.category;
+    expo.value = plante.exposition;
+    water.value = plante.watering;
+    quantityForm.value = plante.quantity;
+    Price.value = plante.price;
+    img.value = plante.image;
+
+  from.hidden = false 
+  valider.textContent = "Modifier"
+    })
     card.append(photo, h3,scientificName, category,exposition,watering,quantity ,prix,boxBtn);
     div.appendChild(card) 
     if(data.plants[i].exposition === "Plein soleil"){
@@ -101,7 +117,14 @@ from.addEventListener("submit", (e) => {
     price: Number(Price.value),
     image: img.value
 };
-ajouterPlants(data, nouvellePlante)
+if(plantIdEnModification !== null){
+  modifierPlants(data, plantIdEnModification, nouvellePlante)
+  plantIdEnModification=null
+  valider.textContent = "valider"
+}else{
+  ajouterPlants(data, nouvellePlante)
+
+}
 afficherCard(data)
 from.reset()
 from.hidden = true

@@ -22,3 +22,15 @@ export function supprimerPlants(data, plantId){
     plant => plant.id !==plantId
   )
 }
+
+export function modifierPlants(data, plantId, nouvellesDonnees) {
+  let index = data.plants.findIndex(
+    plant => plant.id ===plantId
+  )
+  if(index ===-1)return
+  
+  data.plants[index]= {
+  ...data.plants[index],
+  ...nouvellesDonnees
+}
+}
