@@ -80,7 +80,31 @@
   <option value="price-desc">Prix décroissant</option>
   <option value="quantity">Quantité</option>
 </select>
+<section class="weather">
+  <h2>Météo par ville</h2>
 
+  <form id="weather-form">
+    <input
+      type="text"
+      id="city"
+      placeholder="Entrez une ville..."
+      required
+    >
+
+    <button type="submit">Rechercher</button>
+  </form>
+
+  <p id="weather-loader" hidden>Chargement...</p>
+
+  <p id="weather-error" hidden></p>
+
+  <div id="weather-result" hidden>
+    <h3 id="weather-city"></h3>
+    <p id="temperature"></p>
+    <p id="wind"></p>
+    <p id="humidity"></p>
+  </div>
+</section>
         <nav class="box-card"></nav>
       </section>
     </main>

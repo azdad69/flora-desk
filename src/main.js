@@ -33,3 +33,42 @@ function actualiserPlantes() {
 categoryFilter.addEventListener("change", actualiserPlantes);
 sort.addEventListener("change", actualiserPlantes);
 
+
+const weatherForm = document.querySelector("#weather-form");
+const cityInput = document.querySelector("#city");
+
+const loader = document.querySelector("#weather-loader");
+const error = document.querySelector("#weather-error");
+const result = document.querySelector("#weather-result");
+
+const weatherCity = document.querySelector("#weather-city");
+const temperature = document.querySelector("#temperature");
+const wind = document.querySelector("#wind");
+const humidity = document.querySelector("#humidity");
+
+weatherForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  loader.hidden = false;
+  error.hidden = true;
+  result.hidden = true;
+
+  try {
+    const meteo = await rechercherMeteo(cityInput.value.trim());
+
+    weatherCity.textContent = meteo.city;
+    temperature.textContent = `Température : ${meteo.temperature} °C`;
+    wind.textContent = `Vent : ${meteo.wind} km/h`;
+    humidity.textContent = `Humidité : ${meteo.humidity} %`;
+
+    result.hidden = false;
+
+  } catch (err) {
+    error.textContent = err.message;
+    error.hidden = false;
+
+  } finally {
+    loader.hidden = true;
+  }
+});
+
