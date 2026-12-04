@@ -1,7 +1,29 @@
-export function afficherCard(data){
+import { ajouterPlants } from "./cruds.js"
 
-const div = document.querySelector(".box-card")
-for (let i = 0; i < data.plants.length; i++) {
+let from = document.querySelector("#form")
+let name = document.querySelector("#name")
+let nakename= document.querySelector("#nakename")
+let Category= document.querySelector("#Category")
+let expo= document.querySelector("#expo")
+let water= document.querySelector("#water")
+let quantity= document.querySelector("#quantity")
+let Price= document.querySelector("#Price")
+let img = document.querySelector("#img")
+let btn = document.querySelector(".btn")
+let valider = document.querySelector("#valider")
+
+
+
+btn.addEventListener("click", () =>{
+  from.hidden = false
+})
+
+
+export function afficherCard(data){
+  
+  const div = document.querySelector(".box-card")
+  div.textContent = ""
+  for (let i = 0; i < data.plants.length; i++) {
     let photo = document.createElement("img")
     let h3 = document.createElement("h3")
     let scientificName = document.createElement("p")
@@ -14,7 +36,6 @@ for (let i = 0; i < data.plants.length; i++) {
     let suppr = document.createElement("button")
     let card = document.createElement("nav")
     let boxBtn = document.createElement("div")
-    let boxOfInfo = document.createElement("div")
     photo.src= data.plants[i].image;
     h3.textContent = data.plants[i].name
     scientificName.textContent=data.plants[i].scientificName
@@ -22,40 +43,60 @@ for (let i = 0; i < data.plants.length; i++) {
     exposition.textContent = "Exposition : "+data.plants[i].exposition
     watering.textContent = "Watering : "+data.plants[i].watering
     quantity.textContent = "Quantity : "+data.plants[i].quantity
-    prix.id = "prix"
+    prix.className = "prix"
     prix.textContent = data.plants[i].price + " DH"
-    boxBtn.id = "boxBtn"
-    h3.id = "h3"
-    modi.id = "modi"
-    suppr.id = "suppr"
+    boxBtn.className= "boxBtn"
+    h3.className = "h3"
+    modi.className = "modi"
+    suppr.className = "suppr"
     modi.textContent = "Modifier"
     suppr.textContent = "Supprimer"
     card.className = "card"
-    scientificName.id ="scientificName"
-    category.id = "category"
-    exposition.id ="exposition"
-    watering.id = "watering"
-    quantity.id = "quantity"
-    boxOfInfo.append(scientificName,category,exposition,watering,quantity)
+    scientificName.className ="scientificName"
+    category.className = "category"
+    exposition.className ="exposition"
+    watering.className = "watering"
+    quantity.className = "quantity"
     boxBtn.append(modi,suppr)
     card.append(photo, h3,scientificName, category,exposition,watering,quantity ,prix,boxBtn);
     div.appendChild(card) 
-      if(data.plants[i].exposition === "Plein soleil"){
+    if(data.plants[i].exposition === "Plein soleil"){
       exposition.textContent += "☀️"
-      }else if(data.plants[i].exposition === "Mi-ombre"){
-        exposition.textContent += "🌤️"
-      }else if(data.plants[i].exposition==="Ombre"){
-        exposition.textContent +="🌥️"
-      }else if(data.plants[i].exposition === "Lumière indirecte"){
-        exposition.textContent += "🪟"
-      }
-      if(data.plants[i].watering === "Faible"){
-        watering.textContent += "💧"
-      }else if(data.plants[i].watering === "Modéré"){
-        watering.textContent += "💧💧"
-      }else if(data.plants[i].watering === "Fréquent"){
-        watering.textContent += "💧💧💧"
-      }
-
+    }else if(data.plants[i].exposition === "Mi-ombre"){
+      exposition.textContent += "🌤️"
+    }else if(data.plants[i].exposition==="Ombre"){
+      exposition.textContent +="🌥️"
+    }else if(data.plants[i].exposition === "Lumière indirecte"){
+      exposition.textContent += "🪟"
+    }
+    if(data.plants[i].watering === "Faible"){
+      watering.textContent += "💧"
+    }else if(data.plants[i].watering === "Modéré"){
+      watering.textContent += "💧💧"
+    }else if(data.plants[i].watering === "Fréquent"){
+      watering.textContent += "💧💧💧"
+    }
+  }
 }
+
+
+export function gererFormulaire (data){
+
+from.addEventListener("submit", (e) => {
+  e.preventDefault()
+  const nouvellePlante = {
+    name: name.value,
+    scientificName: nakename.value,
+    category: Category.value,
+    exposition: expo.value,
+    watering: water.value,
+    quantity: Number(quantity.value),
+    price: Number(Price.value),
+    image: img.value
+};
+ajouterPlants(data, nouvellePlante)
+afficherCard(data)
+from.reset()
+from.hidden = true
+})
 }

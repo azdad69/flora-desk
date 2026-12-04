@@ -1,5 +1,4 @@
-
-import { afficherCard }from "./plants.js";
+import { afficherCard, gererFormulaire }from "./plants.js";
 
 export async function chargerPlantes() {
   const response = await fetch("./data/plants-6b0d32d85833e672994559.json");
@@ -10,4 +9,5 @@ export async function chargerPlantes() {
 }
 const data =  await chargerPlantes()
 afficherCard(data)
+gererFormulaire(data)
 

@@ -9,12 +9,40 @@
   </head>
   <body>
     <header>
-      <nav class="hed">
-      <img class="logo" src="/photo/potted-plant.png" alt="logo" width="25" />
+      <nav class="logo">
+      <img class="photo" src="/photo/potted-plant.png" alt="logo" width="25" />
       <h1>FLORA DESK</h1>
     </nav>
       <button class="btn">+ AJOUTER</button>
     </header>
+    <form id="form" hidden>
+      <label for="name">Name</label>
+      <input type="text" id="name">
+      <label for="nakename">Scientific Name</label>
+      <input type="text" id="nakename">
+      <label for="Category">Category</label>
+      <input type="text" id="Category">
+      <label for="expo">Exposition</label>
+      <select name="Exposition" id="expo">
+        <option value="Soleil direct">Soleil direct</option>
+        <option value="Mi-ombre">Mi-ombre</option>
+        <option value="Ombre">Ombre</option>
+      </select>
+      <label for="water">Watering</label>
+      <select name="Watering" id="water">
+      <option value="Faible">Faible</option>
+      <option value="Modéré">Modéré</option>
+      <option value="Fréquent">Fréquent</option>
+      </select>
+      <label for="quantity">Quantity</label>
+      <input type="number" id="quantity">
+      <label for="Price">Price</label>
+      <input type="number" id="Price">
+      <label for="img">Image</label>
+      <input type="url" id="img">
+      <button id="valider" type="submit">Valider</button>
+
+    </form>
     <main>
       <nav class="search">
         <span><img src="/photo/search.png" alt="logo search" width="20" ></span>
