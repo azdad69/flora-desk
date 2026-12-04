@@ -152,3 +152,24 @@ export function rechercherPlants(plants, recherche){
     )
   };
 }
+export function filtrerParCategorie(plants, categorie) {
+  return plants.filter(plant =>
+    categorie === "" || plant.category === categorie
+  );
+}
+
+export function trierPlantes(plants, critere) {
+  const resultat = [...plants];
+
+  if (critere === "name") {
+    resultat.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (critere === "price-asc") {
+    resultat.sort((a, b) => a.price - b.price);
+  } else if (critere === "price-desc") {
+    resultat.sort((a, b) => b.price - a.price);
+  } else if (critere === "quantity") {
+    resultat.sort((a, b) => a.quantity - b.quantity);
+  }
+
+  return resultat;
+}
